@@ -40,20 +40,20 @@ class AddController extends Controller
         $this->checkVisitors( !empty($_POST['visitor']) ? $_POST['visitor'] : null);
 
         // анализируем коммент на наличие отметок о пользователях
-        preg_match_all('/@\w+/im', $_POST['comment'], $matches);
+        preg_match_all('/@(\w+)/im', $_POST['comment'], $matches);
 
         // если отметки найдены, то проверим есть ли такие пользователи в БД
-        if (!empty($matches[0]) && is_array($matches[0])){
+        if (!empty($matches[1]) && is_array($matches[1])){
 
             $str = '';
 
-            foreach ($matches[0] as $key => $item){
-                $matches[0][$key] = ucfirst(preg_replace('/@/', '', $item));
-                $str .= "'{$matches[0][$key]}', ";
+            foreach ($matches[1] as $key => $item){
+                $matches[1][$key] = ucfirst($item);
+                $str .= "'{$matches[1][$key]}', ";
             }
 
             // удаляем дубликаты если они есть
-            $matches[0] = array_unique($matches[0]);
+            $matches[1] = array_unique($matches[1]);
 
             $str = trim($str, ', ');
 
@@ -62,11 +62,11 @@ class AddController extends Controller
             $res = DB::select($sql);
 
             // если всех или некоторых пользователей нет, то отсутствующих добавим в БД
-            if (!$res || count($matches[0]) !== count($res)){
+            if (!$res || count($matches[1]) !== count($res)){
 
                 $arr = [];
 
-                foreach ($matches[0] as $match){
+                foreach ($matches[1] as $match){
 
                     foreach ($res as $el){
                         if (!strcasecmp($el->name, $match)){
@@ -76,7 +76,7 @@ class AddController extends Controller
                     $arr[] = $match;
                 }
 
-                // если массив не пуст то из находящихся там имен сформируем новых пользователей
+                // если массив не пуст, то из находящихся там имен сформируем новых пользователей
                 if (!empty($arr)){
 
                     foreach ($arr as $key => $item){

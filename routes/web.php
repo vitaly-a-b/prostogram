@@ -23,6 +23,6 @@ Route::get('/list/{id?}', [ListController::class, 'input'])->where('id', '\d+');
 
 Route::get('/add/{id?}', [AddController::class, 'index'])->where('id', '\d+');
 
-Route::post('/add/ph', [AddController::class, 'addData']);
+Route::post('/add', [AddController::class, 'addData']);
 
-Route::get('/delete/{id}/photo/{photo_id}', [DeleteController::class, 'deletePhoto']);
+Route::post('/delete', [DeleteController::class, 'deletePhoto']);

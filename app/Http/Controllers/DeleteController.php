@@ -12,12 +12,15 @@ class DeleteController extends Controller
     //
 
 
-    public function deletePhoto($id, $photo_id){
+    public function deletePhoto(){
 
-        // если данные не пришли выходим с ошибкой
-        if (!$id || !$photo_id){
-            return redirect('/list/' . $id);
+        // если данные не пришли, выходим с ошибкой
+        if (empty($_POST['visitor']) || empty($_POST['photo'])){
+            return redirect('/list/' . ($_POST['visitor'] ?? ''));
         }
+
+        $id = $_POST['visitor'];
+        $photo_id = $_POST['photo'];
 
         // проверка валидности данных
         // удаляем не цифры из строки
@@ -28,7 +31,7 @@ class DeleteController extends Controller
         //$photo = DB::select("select * from photos where id = $photo_id and visitors_id = $id");
         $photo = Photo::find($photo_id);
 
-        // если данных нет то ошибка
+        // если данных нет, то ошибка
         if (!$photo){
             return redirect('/list/' . $id);
         }

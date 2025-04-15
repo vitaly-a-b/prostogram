@@ -13,14 +13,10 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('failed_jobs', function (Blueprint $table) {
-            $table->id();
-            $table->string('uuid')->unique();
-            $table->text('connection');
-            $table->text('queue');
-            $table->longText('payload');
-            $table->longText('exception');
-            $table->timestamp('failed_at')->useCurrent();
+        Schema::create('photo_visitor', function (Blueprint $table) {
+            $table->foreignId('photo_id')->constrained('photos')->onDelete('cascade');
+            $table->foreignId('visitor_id')->constrained('visitors')->onDelete('cascade');
+            $table->primary(['photo_id', 'visitor_id']);
         });
     }
 
@@ -31,6 +27,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('failed_jobs');
+        Schema::dropIfExists('photo_visitor');
     }
 };

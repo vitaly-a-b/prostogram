@@ -14,7 +14,7 @@
             <div class="alert alert-danger">{{ $message }}</div>
         @endif
 
-        <form action="/add/ph" method="post" enctype="multipart/form-data">
+        <form action="/add" method="post" enctype="multipart/form-data">
             @csrf
 
             <div class="mb-3">

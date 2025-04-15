@@ -42,7 +42,12 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         @if($id == $item->visitors_id)
                                             <div class="btn-group">
-                                                <a href="/delete/{{$item->visitors_id}}/photo/{{$item->id}}" class="btn btn-sm btn-outline-secondary">Удалить фото</a>
+                                                <form action="/delete" method="post">
+                                                    @csrf
+                                                    <input type="hidden" name="visitor" value="{{$item->visitors_id}}">
+                                                    <input type="hidden" name="photo" value="{{$item->id}}">
+                                                    <button class="btn btn-sm btn-outline-secondary" type="submit">Удалить фото</button>
+                                                </form>
                                             </div>
                                         @endif
                                     </div>
