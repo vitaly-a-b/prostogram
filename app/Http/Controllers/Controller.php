@@ -8,6 +8,7 @@ use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 class Controller extends BaseController
 {
@@ -17,22 +18,27 @@ class Controller extends BaseController
     protected string $visitorName;
 
 
-    // проверяем есть ли пользователь с id  в БД
-    // если id пользователя вообще не пришел то из БД берем первого
-    protected function checkVisitors(?int $id = null): array
+    // проверяем есть ли пользователь с userName в БД
+    // если userName пользователя вообще не пришел то из БД берем первого
+    protected function checkVisitors(?string $userName = null): array|false
     {
 
-        if (empty($id)){
+        if (empty($userName)){
             $sql = 'select * from visitors limit 1';
 
         }else{
-            $sql = "select * from visitors where id = $id";
+            $sql = "select * from visitors where name = '$userName'";
         }
 
         $res = DB::select($sql);
 
         // если пользователей вообще нет, то создаем одного
         if (!$res){
+
+            // если id есть, а результата нет, то передан не верный id и нужно вывести ошибку
+            if (!empty($userName)){
+                return false;
+            }
 
             $res = Visitor::create([
                 'name' => 'FirstVisitor'
@@ -49,5 +55,8 @@ class Controller extends BaseController
         return ['visitorId' => $this->visitorId, 'visitorName' => $this->visitorName];
 
     }
+
+
+
 
 }

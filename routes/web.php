@@ -17,12 +17,6 @@ use \App\Http\Controllers\DeleteController;
 */
 
 
-Route::redirect('/','/list' );
-
-Route::get('/list/{id?}', [ListController::class, 'input'])->where('id', '\d+');
-
-Route::get('/add/{id?}', [AddController::class, 'index'])->where('id', '\d+');
-
-Route::post('/add', [AddController::class, 'addData']);
-
-Route::post('/delete', [DeleteController::class, 'deletePhoto']);
+Route::get('/{any}', function () {
+    return view('index'); // Рендерим Vue-приложение
+})->where('any', '^(?!api).*$'); // Всё, кроме /api

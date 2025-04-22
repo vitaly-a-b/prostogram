@@ -2,6 +2,9 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use \App\Http\Controllers\ListController;
+use \App\Http\Controllers\DeleteController;
+use \App\Http\Controllers\AddController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +17,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+
+
+Route::get('/list/{username?}', [ListController::class, 'input'])->where('id', '\w+');
+
+Route::post('/delete', [DeleteController::class, 'deletePhoto']);
+
+Route::post('/add', [AddController::class, 'addData']);

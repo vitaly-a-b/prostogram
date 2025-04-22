@@ -13,31 +13,17 @@ use Symfony\Component\HttpFoundation\File\File;
 
 class AddController extends Controller
 {
-    //
-
-
-    public function index(int $id = null){
-
-        $this->checkVisitors($id);
-
-        // если была ошибка
-        if (Session::has('err')){
-            $message = Session::get('err');
-            Session::forget('err');
-        }
-
-        return view('add', ['id' => $this->visitorId ?? '', 'visitorName' => $this->visitorName, 'message' => $message ?? null]);
-    }
-
-
 
 
     public function addData(){
 
-        // удаляем не цифры из строки
-        !empty($_POST['visitor']) && $_POST['visitor'] = preg_replace('/\D/', '', $_POST['visitor']);
+        if (empty($_POST['visitor']) || !$this->checkVisitors( $_POST['visitor'])){
 
-        $this->checkVisitors( !empty($_POST['visitor']) ? $_POST['visitor'] : null);
+            return response()->json([
+                'success' => false,
+                'message' => 'нет данных о пользователе'
+            ]);
+        }
 
         // анализируем коммент на наличие отметок о пользователях
         preg_match_all('/@(\w+)/im', $_POST['comment'], $matches);
@@ -113,8 +99,10 @@ class AddController extends Controller
         // проверка на отсутствие файла
         if (empty($_FILES['photo']['name'])){
 
-            Session::put('err', 'Не добавлен файл для загрузки');
-            return redirect('/add/' . $this->visitorId);
+            return response()->json([
+                'success' => false,
+                'message' => 'Не добавлен файл с фото'
+            ]);
 
         }
 
@@ -135,7 +123,10 @@ class AddController extends Controller
 
         DB::commit();
 
-        return redirect('/list/' . $this->visitorId);
+        return response()->json([
+            'success' => true,
+            'message' => 'Фото успешно добавлено'
+        ]);
 
     }
 

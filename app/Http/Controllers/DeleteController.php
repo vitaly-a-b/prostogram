@@ -16,7 +16,7 @@ class DeleteController extends Controller
 
         // если данные не пришли, выходим с ошибкой
         if (empty($_POST['visitor']) || empty($_POST['photo'])){
-            return redirect('/list/' . ($_POST['visitor'] ?? ''));
+            return response()->json(false);
         }
 
         $id = $_POST['visitor'];
@@ -32,8 +32,8 @@ class DeleteController extends Controller
         $photo = Photo::find($photo_id);
 
         // если данных нет, то ошибка
-        if (!$photo){
-            return redirect('/list/' . $id);
+        if (!$photo || $id != $photo->visitors->id) {
+            return response()->json(false);
         }
 
         //удаляем все связи многие ко многим
@@ -46,8 +46,10 @@ class DeleteController extends Controller
         Storage::disk('public')->delete($photo->img);
         DB::commit();
 
-        return redirect('/list/' . $id);
+        return response()->json(true);
 
     }
+
+
 
 }

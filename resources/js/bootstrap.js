@@ -8,9 +8,21 @@ window._ = _;
  */
 
 import axios from 'axios';
-window.axios = axios;
+import { createApp } from 'vue';
+import App from './pages/App.vue';
+import router from './router'
+import store from "./state/state";
 
+window.axios = axios;
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+const app = createApp(App)
+
+app.use(router)
+app.use(store)
+app.mount('#app')
+
+
 
 /**
  * Echo exposes an expressive API for subscribing to channels and listening
