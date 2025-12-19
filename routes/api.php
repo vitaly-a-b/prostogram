@@ -18,7 +18,6 @@ use \App\Http\Controllers\AddController;
 */
 
 
-
 Route::get('/list/{username?}', [ListController::class, 'input'])->where('id', '\w+');
 
 Route::post('/delete', [DeleteController::class, 'deletePhoto']);
